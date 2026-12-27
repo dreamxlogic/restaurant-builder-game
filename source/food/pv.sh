@@ -1,0 +1,1 @@
+cd /home/claude/hc/v2; rm -f t/PV; for m in scallops beef salmon shrimp pasta risotto soup lobster duck; do python3 -u layers.py $m 40 6 2>&1 | grep "RENDERED\|rror\|line\|built"; done > t/pv.log; touch t/PV

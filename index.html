@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Restaurant builder game</title>
+<meta name="claude:search" content="A photo-real restaurant strategy game played in the browser. Design a dining room, then build dishes from over 100,000 combinations of mains, cooking styles, sauces and layered garnishes, balancing salt, acid, richness, sweetness and crunch. Discover secret pairings, buy rare ingredients, cook for critics and special guests, make live decisions during service, and trace why each table left happy or upset. Similar to a restaurant tycoon or management simulation game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage" aria-label="Your restaurant">
+    <canvas id="room" width="1600" height="900" role="img" aria-label="Your dining room"></canvas>
+    <canvas id="dish" width="1850" height="930" role="img" aria-label="Your dish" hidden></canvas>
+    <canvas id="steam" width="325" height="232" hidden></canvas>
+    <canvas id="hl" width="325" height="232" hidden></canvas>
+    <div id="mood" hidden></div>
+    <div id="tags"></div>
+    <div id="tip" hidden></div>
+    <p id="load" role="status">Setting the tables</p>
+  </section>
+  <button id="full" data-a="full" hidden></button>
+  <header id="top"></header>
+  <aside id="panel" aria-live="polite"></aside>
+  <nav id="bar"></nav>
+  <section id="cover"></section>
+  <div id="say" role="status"></div>
+</main>
+<script src="data.js"></script>
+<script src="rooms.js"></script>
+<script src="food.js"></script>
+<script src="rules.js"></script>
+<script src="unlock.js"></script>
+<script src="room.js"></script>
+<script src="layers.js"></script>
+<script src="plates.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

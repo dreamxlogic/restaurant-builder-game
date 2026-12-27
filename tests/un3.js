@@ -1,0 +1,6 @@
+// the season's choice, and what it opens
+const fs=require('fs');require('./play.js')({width:390,height:780},async p=>{const w=t=>p.waitForTimeout(t),s=n=>p.screenshot({path:`/tmp/W_${n}.jpg`,type:'jpeg',quality:84}),T=q=>p.$eval(q,x=>x.innerText.replace(/\s+/g,' ').trim()).catch(()=>'-');
+await p.waitForSelector('#goform');await p.fill('#pname','T');await p.click('#goform button[type=submit]');await p.waitForFunction(()=>document.querySelector('#load')?.hidden===true,null,{timeout:120000});await w(500);
+const o=JSON.parse(await p.evaluate(()=>localStorage['restaurant-builder-1']));o.day=3;await p.evaluate(j=>localStorage.setItem('restaurant-builder-1',j),JSON.stringify(o));await p.reload();await p.waitForFunction(()=>document.querySelector('#load')?.hidden===true,null,{timeout:120000});await w(900);
+console.log(await T('.turn'));await p.evaluate(()=>document.querySelector('.turn')?.scrollIntoView());await w(300);await s('pick');await p.click('[data-a=exclusive][data-v="0"]');await w(400);await s('picked');console.log('say',await T('#say'));await p.click('#bar [data-v=menu]');await w(300);await p.click('[data-a=new]');await w(1500);await p.click('[data-a=kind][data-v=main]');await w(1500);console.log(await T('#panel .body'));await p.click('[data-a=ing][data-v=lamb]');await w(2500);await s('lamb');console.log('grades',await T('.grades'));
+});

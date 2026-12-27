@@ -1,0 +1,5 @@
+const fs=require('fs');require('./play.js')({width:390,height:680},async p=>{const w=t=>p.waitForTimeout(t);await p.evaluate(j=>{const o=JSON.parse(j);localStorage.setItem('restaurant-builder-1',JSON.stringify(o))},fs.readFileSync('/tmp/hersave.json','utf8'));await p.reload();await p.waitForFunction(()=>Room.ready(),null,{timeout:90000});await w(600);
+const st=()=>p.evaluate(()=>[Math.round(document.querySelector('#panel .body').scrollTop),Math.round(document.querySelector('[data-a=pace]').getBoundingClientRect().top)]);
+await p.evaluate(()=>{document.querySelector('#panel .body').scrollTop=9999});await w(100);
+for(const v of['linger','steady','quick']){const a=await st();await p.evaluate(v=>document.querySelector(`[data-a=pace][data-v=${v}]`).click(),v);await w(150);console.log(v,a,'->',await st())}
+const a=await st();await p.evaluate(()=>document.querySelector('[data-a=book]').click());await w(200);await p.evaluate(()=>document.querySelector('#cover [data-a=close]').click());await w(200);console.log('book closed',a,'->',await st())},{deviceScaleFactor:2,hasTouch:true,isMobile:true});

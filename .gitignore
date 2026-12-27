@@ -1,0 +1,7 @@
+__pycache__/
+*.log
+.DS_Store
+node_modules/
+source/food/out/
+source/food/lay/
+source/food/t/

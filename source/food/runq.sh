@@ -1,0 +1,3 @@
+# runs jobs.txt one line at a time; an unfinished main goes back in line
+cd /home/claude/hc/v2; while pgrep -f "^python3 (run8|fixindex|plates12|layers|sauces12|new8)" >/dev/null; do sleep 2; done
+while true; do l=$(head -1 jobs.txt 2>/dev/null); if [ -z "$l" ]; then sleep 3; continue; fi; sed -i 1d jobs.txt; echo "== $(date +%H:%M) $l" >> q.log; $l > job.log 2>&1; grep -v "^[0-9][0-9]:\|^Fra\|^$\|Saved" job.log >> q.log; case "$l" in *run8*|*sauces12*|*"85 14"*) grep -q "DONE\|pl_soup_glass" job.log || { echo "RETRY $l" >> q.log; [ $(grep -cF "RETRY $l" q.log) -lt 5 ] && echo "$l" >> jobs.txt; };; esac; done
